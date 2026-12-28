@@ -39,13 +39,20 @@
   </main>
 
   <section class="productos" id="productos">
-    <h2>Elegí un producto y armalo</h2>
+    <h2>Productos</h2>
     <div class="mesa">
       <div class="lista" id="lista"></div>
       <div class="banco">
-        <canvas id="visor" tabindex="0" role="img"></canvas>
-        <p class="ayuda" id="ayuda"></p>
-        <div class="controles" id="controles"></div>
+        <div class="modo-foto">
+          <img id="foto" alt="" width="750" height="500">
+          <div class="minis" id="minis"></div>
+        </div>
+        <div class="modo-3d">
+          <canvas id="visor" tabindex="0" role="img"></canvas>
+          <p class="ayuda" id="ayuda"></p>
+          <div class="controles" id="controles"></div>
+        </div>
+        <button class="cambio" id="cambio" type="button"></button>
       </div>
       <div class="ficha">
         <h3 id="p-nombre"></h3>
@@ -56,7 +63,6 @@
         <p class="nota">Modelo ilustrativo. Las medidas se definen según tu depósito.</p>
       </div>
     </div>
-    <div class="fotos" id="fotos"></div>
   </section>
 
   <footer>

@@ -18,4 +18,4 @@ npm run dev
 ## Productos
 
 - `src/productos.js`: textos, datos, opciones y el dibujo 3D de cada producto (cajas en metros).
-- `src/visor.js`: el visor que anima las piezas. `src/catalogo.js`: la sección. Fotos en `src/fotos/`.
+- Se ven primero las fotos (`src/fotos/`, tres por producto). "Armalo en 3D" descarga `src/visor.js`. La sección está en `src/catalogo.js`.

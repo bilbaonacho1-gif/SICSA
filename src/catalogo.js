@@ -6,7 +6,8 @@ const FOTOS = import.meta.glob('./fotos/*.webp', { query: '?url', import: 'defau
 const MAIL = 'info@sistemasdecargas.com.ar'
 
 const valores = Object.fromEntries(PRODUCTOS.map((p) => [p.id, Object.fromEntries(p.opciones.map((o) => [o.id, o.valor]))]))
-let actual = PRODUCTOS[0], visor = null
+let actual = PRODUCTOS[0], visor = null, en3d = false
+const usados = new Set() // productos que la persona modificó en 3D: solo esos llevan la configuración en el mail
 
 const crear = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e }
 const tope = (o, v) => (typeof o.max === 'function' ? o.max(v) : o.max)
@@ -21,6 +22,7 @@ const botones = PRODUCTOS.map((p) => {
 function cambiar(v) {
   for (const o of actual.opciones) v[o.id] = Math.min(tope(o, v), Math.max(o.min, v[o.id]))
   valores[actual.id] = v
+  usados.add(actual.id)
   refrescar(false)
 }
 
@@ -32,7 +34,10 @@ function ficha() {
   $('p-datos').replaceChildren(...actual.datos.map((d) => crear('li', { textContent: d })))
   $('ayuda').textContent = `${actual.ayuda ?? ''} Arrastrá para girar.`.trim()
   $('visor').setAttribute('aria-label', `${actual.nombre} en 3D. Flechas izquierda y derecha para girar.`)
-  $('fotos').replaceChildren(...actual.fotos.map((alt, i) => crear('img', { src: FOTOS[`./fotos/${actual.id}-${i + 1}.webp`], alt, width: 750, height: 500, loading: 'lazy' })))
+  const minis = actual.fotos.map((alt, i) => crear('button', { type: 'button', ariaLabel: `Ver foto: ${alt}`, onclick: () => foto(i) },
+    crear('img', { src: FOTOS[`./fotos/${actual.id}-${i + 1}.webp`], alt: '', width: 750, height: 500, loading: 'lazy' })))
+  $('minis').replaceChildren(...minis)
+  foto(0)
   controles = actual.opciones.map((o) => {
     const sumar = (d) => cambiar({ ...valores[actual.id], [o.id]: valores[actual.id][o.id] + d })
     const menos = crear('button', { type: 'button', textContent: '−', onclick: () => sumar(-1), ariaLabel: `Menos: ${o.nombre}` })
@@ -44,6 +49,17 @@ function ficha() {
   refrescar(true)
 }
 
+function foto(i) {
+  Object.assign($('foto'), { src: FOTOS[`./fotos/${actual.id}-${i + 1}.webp`], alt: actual.fotos[i] })
+  ;[...$('minis').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j))
+}
+
+function modo(v) {
+  en3d = v
+  $('productos').classList.toggle('en-3d', v)
+  $('cambio').textContent = v ? 'Volver a las fotos' : 'Armalo en 3D'
+}
+
 function refrescar(otro) {
   const v = valores[actual.id]
   for (const c of controles) {
@@ -53,19 +69,24 @@ function refrescar(otro) {
   }
   $('cuenta').textContent = actual.cuenta(v)
   const detalle = actual.opciones.filter((o) => o.id !== 'pas').map((o) => `${o.nombre}: ${v[o.id]}`).join('\n')
-  $('pedir').href = `mailto:${MAIL}?subject=${encodeURIComponent(`Presupuesto: ${actual.nombre}`)}&body=${encodeURIComponent(`Hola, quiero un presupuesto de ${actual.nombre.toLowerCase()}.\n\nLo que armé en la web:\n${detalle}\n\nMedidas de mi depósito:\nNombre y empresa:\nTeléfono:\n`)}`
+  $('pedir').href = `mailto:${MAIL}?subject=${encodeURIComponent(`Presupuesto: ${actual.nombre}`)}&body=${encodeURIComponent(`Hola, quiero un presupuesto de ${actual.nombre.toLowerCase()}.\n\n${usados.has(actual.id) ? `Lo que armé en la web:\n${detalle}\n\n` : ''}Medidas de mi depósito:\nNombre y empresa:\nTeléfono:\n`)}`
   visor?.poner(actual.armar(v), { otro })
 }
 
 ficha()
+modo(false)
 
-// El 3D se carga recién cuando la sección está por aparecer.
-new IntersectionObserver(async ([e], ob) => {
-  if (!e.isIntersecting) return
-  ob.disconnect()
+// El visor 3D se descarga recién la primera vez que alguien lo pide.
+$('cambio').addEventListener('click', async () => {
+  modo(!en3d)
+  if (!en3d || visor) return
   try {
     const { crearVisor } = await import('./visor.js')
-    visor = crearVisor($('visor'), { calmo, alTocar: (k) => { const v = actual.tocar?.(k, valores[actual.id]); if (v) cambiar(v) } })
+    visor ??= crearVisor($('visor'), { calmo, alTocar: (k) => { const v = actual.tocar?.(k, valores[actual.id]); if (v) cambiar(v) } })
     refrescar(true)
-  } catch (err) { console.warn('Sin visor 3D', err); $('productos').classList.add('sin-visor') }
-}, { rootMargin: '60%' }).observe($('productos'))
+  } catch (err) {
+    console.warn('Sin visor 3D', err)
+    modo(false)
+    $('cambio').hidden = true
+  }
+})
