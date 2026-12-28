@@ -2,7 +2,7 @@ import { crearEscena } from './escena.js'
 
 const $ = (id) => document.getElementById(id)
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
-const viaje = $('viaje'), marca = $('marca'), entrar = $('entrar'), barra = $('barra'), portada = $('portada')
+const viaje = $('viaje'), marca = $('marca'), entrar = $('entrar'), barra = $('barra'), portada = $('portada'), falta = $('falta')
 const FIN_ARMADO = 2.9 // segundos: cuando el logo ya está armado y aparece el nombre
 
 // Si existe src/media/intro.mp4, se usa ese video; si no, se entra al depósito en 3D.
@@ -74,6 +74,7 @@ else {
 
     mostrar(marca, 1 - tramo(avance, .01, .1))
     mostrar(entrar, tramo(t, FIN_ARMADO + .5, FIN_ARMADO + 1) * (1 - tramo(avance, .01, .08)))
+    mostrar(falta, archivoVideo ? 0 : tramo(avance, .5, .62))
     mostrar(barra, tramo(avance, .85, .97))
     mostrar(portada, tramo(avance, .82, .98))
     escena.dibujar(scrollY > 40 ? Math.max(t, 1e3) : t, avance)
