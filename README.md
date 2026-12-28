@@ -27,5 +27,5 @@ npm run dev
 
 ## Pendiente
 
-- Video de la intro y fotos del personal: los lugares están marcados con "Acá va…".
+- Video de la intro: `src/media/intro.mp4` (se usa solo si existe). Fotos del personal: en `index.html`, sección `#personal`.
 - El formulario de contacto abre WhatsApp o el mail con el mensaje armado; no guarda datos.
