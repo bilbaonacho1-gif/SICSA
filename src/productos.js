@@ -44,7 +44,7 @@ function taller() {
 
 export const PRODUCTOS = [
   {
-    id: 'selectivo', tono: '#bcd9ee', nombre: 'Rack selectivo',
+    id: 'selectivo', tono: '#d3dbe1', nombre: 'Rack selectivo',
     texto: 'Acceso directo a cada pallet. Para depósitos con muchos artículos y rotación permanente.',
     datos: ['Hasta 10 m de altura', '1.500 kg por pallet y 3.000 kg por nivel', 'Admite pasillos o entrepisos de 1 a 3 niveles'],
     fotos: ['Racks selectivos en un depósito de gran altura', 'Racks selectivos cargados con pallets', 'Montaje de racks selectivos'],
@@ -64,7 +64,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'pasarela', tono: '#ffd772', nombre: 'Rack con pasarela',
+    id: 'pasarela', tono: '#dedad3', nombre: 'Rack con pasarela',
     texto: 'Suma pisos para circular dentro del mismo rack. Para guardar cajas y bultos de muchos tamaños y buscarlos a mano.',
     datos: ['Aprovecha toda la altura del depósito', 'Pasarelas en 1, 2 o 3 niveles', 'Acceso directo a cada unidad'],
     fotos: ['Rack con pasarela y entrepiso', 'Pasarela metálica entre racks', 'Rack con pasarela cargado'],
@@ -94,7 +94,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'penetrable', tono: '#b9e3c6', nombre: 'Rack penetrable',
+    id: 'penetrable', tono: '#d2dad6', nombre: 'Rack penetrable',
     texto: 'El autoelevador entra al rack, así que hacen falta menos pasillos. Para mercadería homogénea y de baja rotación.',
     datos: ['Pallets de hasta 3.000 kg', 'Un mismo producto por calle', 'Máximo aprovechamiento del espacio'],
     fotos: ['Interior de un rack penetrable', 'Rack penetrable en un depósito', 'Detalle del riel y la ménsula'],
@@ -119,7 +119,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'estanteria', tono: '#ffc3a3', nombre: 'Estanterías',
+    id: 'estanteria', tono: '#e0d9d5', nombre: 'Estanterías',
     texto: 'Para carga manual y picking. Regulás la altura de cada estante según lo que guardes.',
     datos: ['Chapa laminada en frío, pintada al horno', 'Estantes de altura regulable', 'Se pueden combinar con entrepisos'],
     fotos: ['Estanterías metálicas en un depósito', 'Pasillo entre estanterías de gran altura', 'Estanterías cargadas con cajas'],
@@ -141,7 +141,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'entrepiso', tono: '#a9dfe0', nombre: 'Entrepisos',
+    id: 'entrepiso', tono: '#cfdade', nombre: 'Entrepisos',
     texto: 'Duplicá la superficie de tu depósito sin mudarte. Se desmontan por completo y son simples de armar.',
     datos: ['Hasta 3.000 kg por m²', 'Incluyen escaleras y barandas', 'Vigas primarias y secundarias normalizadas'],
     fotos: ['Entrepiso con escalera', 'Entrepiso cargado con mercadería', 'Estructura de un entrepiso en montaje'],
@@ -167,7 +167,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'carros', tono: '#d6cbf2', nombre: 'Carros móviles',
+    id: 'carros', tono: '#d9d9df', nombre: 'Carros móviles',
     texto: 'Estanterías sobre rieles que comparten un solo pasillo. Para archivos de estudios, bancos y empresas.',
     datos: ['Hasta 50% más de área de guardado', 'Manuales o con asistencia mecánica', 'Rieles de acero, sin mantenimiento'],
     fotos: ['Carros móviles de archivo', 'Carros móviles con volantes', 'Pasillo entre dos carros móviles'],
@@ -198,7 +198,7 @@ export const PRODUCTOS = [
     },
   },
   {
-    id: 'lockers', tono: '#f3e27a', nombre: 'Lockers',
+    id: 'lockers', tono: '#dcdbd2', nombre: 'Lockers',
     texto: 'Guardarropas para uso constante en supermercados, colegios, gimnasios y oficinas.',
     datos: ['Chapa 18 en la base y 22 en la estructura', 'Esmalte horneado a 180 °C', 'Doble traba para candado; cerradura opcional'],
     fotos: ['Lockers con ventilación y candado', 'Lockers rojos de varias puertas', 'Lockers con visor'],

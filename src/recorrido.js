@@ -1,4 +1,4 @@
-// Las secciones que se mueven con el scroll: la foto que se abre por la A, el autoelevador y la caja de contacto.
+// Las secciones que se mueven con el scroll: la foto que se abre por la A y las fotos de cada área.
 import { $, calmo, crear } from './dom.js'
 
 const tope = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -30,31 +30,27 @@ function nosotros(p) {
 }
 
 // ---------- Personal ----------
-const NIVEL = [430, 310, 190, 70], areas = [...$('areas').children]
+const areas = [...$('areas').children], vistas = [...$('vistas').children]
 const irA = (i) => {
   const s = $('personal'), largo = s.offsetHeight - innerHeight
-  scrollTo({ top: s.offsetTop + largo * ((i + 0.72) / 4), behavior: calmo ? 'auto' : 'smooth' })
+  scrollTo({ top: s.offsetTop + largo * ((i + 0.6) / areas.length), behavior: calmo ? 'auto' : 'smooth' })
 }
-const niveles = areas.map((a, i) => crear('button', { type: 'button', textContent: i + 1, ariaLabel: a.querySelector('h3').textContent, onclick: () => irA(i) }))
-$('niveles').append(...niveles)
-let vaiven = 0, vaivenMeta = 0, activa = -1
+const pasos = areas.map((a, i) => crear('button', { type: 'button', textContent: a.querySelector('h3').textContent, onclick: () => irA(i) }))
+$('niveles').append(...pasos)
+let activa = -1
 
 function personal(p) {
-  const u = Math.min(p * 4, 3.999), i = Math.floor(u), f = u - i
-  const y = i ? NIVEL[i - 1] + (NIVEL[i] - NIVEL[i - 1]) * suave(parte(f, 0.05, 0.45)) : NIVEL[0]
-  vaiven += (vaivenMeta - vaiven) * 0.1
-  const x = calmo ? 0 : vaiven * (1 - parte(f, 0.3, 0.45) + parte(f, 0.75, 0.95))
-  $('carretilla').setAttribute('transform', `translate(${x} 0)`)
-  $('horquilla').setAttribute('transform', `translate(0 ${y})`)
-  areas.forEach((a, n) => {
-    const b = $(`bulto${n}`), entra = suave(parte(u - n, 0.48, 0.72))
-    b.setAttribute('visibility', u >= n ? 'visible' : 'hidden')
-    b.setAttribute('transform', `translate(${262 + entra * 158 + (n === i ? x * (1 - entra) : 0)} ${n === i ? y : NIVEL[n]})`)
+  const u = Math.min(p * areas.length, areas.length - 0.001), i = Math.floor(u)
+  // Cada foto tapa a la anterior con la diagonal del logo.
+  vistas.forEach((v, n) => {
+    const k = n ? suave(parte(u, n - 0.3, n + 0.1)) : 1
+    v.style.clipPath = `polygon(${100 - k * 160}% 100%, ${160 - k * 160}% 0, 100% 0, 100% 100%)`
+    v.style.scale = 1.12 - 0.12 * parte(u, n - 0.3, n + 1)
   })
   if (i !== activa) {
     activa = i
     areas.forEach((a, n) => a.classList.toggle('activa', n === i))
-    niveles.forEach((b, n) => b.setAttribute('aria-current', n === i))
+    pasos.forEach((b, n) => b.setAttribute('aria-current', n === i))
   }
 }
 
@@ -62,13 +58,10 @@ function personal(p) {
 addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || calmo) return
   const x = (e.clientX / innerWidth) * 2 - 1, y = (e.clientY / innerHeight) * 2 - 1
-  vaivenMeta = Math.min(0, x * 34 - 20)
-  $('ventana').firstElementChild.style.translate = `${-x * 1.6}% ${-y * 1.6}%`
-  $('caja').style.transform = $('caja').matches(':focus-within') ? '' : `perspective(1100px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`
+  for (const el of [$('ventana').firstElementChild, $('vistas')]) el.style.translate = `${-x * 1.2}% ${-y * 1.2}%`
 }, { passive: true })
-$('caja').addEventListener('focusin', () => { $('caja').style.transform = '' })
 
-// ---------- Cajas de clientes: se repiten para que la fila no tenga fin ----------
+// ---------- Clientes: se repiten para que la fila no tenga fin ----------
 for (const v of document.querySelectorAll('.viga')) {
   const ul = v.firstElementChild
   if (!calmo) for (let i = 0; i < 3; i++) { const c = ul.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((m) => { m.alt = '' }); v.append(c) }
