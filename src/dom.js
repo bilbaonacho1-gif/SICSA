@@ -8,8 +8,8 @@ export const crear = (tag, props = {}, ...hijos) => { const e = Object.assign(do
 export const urlFoto = (p, i) => FOTOS[`./fotos/${p.id}-${i + 1}.webp`]
 
 /** Lista de productos en #lista. Devuelve una función que marca el elegido. */
-export function listaDeProductos(alElegir) {
-  const botones = PRODUCTOS.map((p) => crear('button', { type: 'button', textContent: p.nombre, onclick: () => alElegir(p) }))
+export function listaDeProductos(alElegir, contenido = (p) => [p.nombre]) {
+  const botones = PRODUCTOS.map((p) => crear('button', { type: 'button', onclick: () => alElegir(p) }, ...contenido(p)))
   $('lista').append(...botones)
   return (p) => PRODUCTOS.forEach((q, i) => {
     botones[i].setAttribute('aria-pressed', p === q)

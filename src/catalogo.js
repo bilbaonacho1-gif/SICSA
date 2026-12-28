@@ -13,6 +13,7 @@ function foto(i) {
 function ficha(p) {
   actual = p
   marcar(p)
+  $('catalogo').style.setProperty('--fondo', p.tono)
   document.title = `${p.nombre} · SICSA`
   $('p-nombre').textContent = p.nombre
   $('p-texto').textContent = p.texto

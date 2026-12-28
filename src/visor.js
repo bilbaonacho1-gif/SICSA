@@ -23,7 +23,7 @@ export function crearVisor(lienzo, { calmo, alTocar }) {
   malla.count = 0
   escena.add(malla)
 
-  let piezas = [], ancho = 1, alto = 1, giro = -0.55, giroMeta = -0.55, visible = false, pendiente = 0, previo = 0
+  let piezas = [], ancho = 1, alto = 1, giro = -0.55, giroMeta = -0.55, extra = 0, extraMeta = 0, visible = false, pendiente = 0, previo = 0
   const foco = { x: 0, y: 1, z: 0, r: 3, h: 2 }, meta = { ...foco }
   const o = new THREE.Object3D(), color = new THREE.Color()
 
@@ -62,6 +62,8 @@ export function crearVisor(lienzo, { calmo, alTocar }) {
     const k = calmo ? 1 : 1 - Math.exp(-8 * dt)
     for (const c in foco) { foco[c] += (meta[c] - foco[c]) * k; if (Math.abs(meta[c] - foco[c]) > 0.002) mueve = true }
     giro += (giroMeta - giro) * k
+    extra += (extraMeta - extra) * k * .6
+    if (Math.abs(extraMeta - extra) > 0.001) mueve = true
     if (Math.abs(giroMeta - giro) > 0.001) mueve = true
 
     piezas.forEach((p, i) => {
@@ -79,7 +81,7 @@ export function crearVisor(lienzo, { calmo, alTocar }) {
 
     const tan = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2)), sube = 0.3
     const dist = Math.max((foco.h * 0.68) / tan, (foco.r * 1.08) / (tan * camara.aspect)) + foco.r * 0.55
-    camara.position.set(foco.x + Math.sin(-giro) * Math.cos(sube) * dist, foco.y + Math.sin(sube) * dist, foco.z + Math.cos(giro) * Math.cos(sube) * dist)
+    camara.position.set(foco.x + Math.sin(-giro - extra) * Math.cos(sube) * dist, foco.y + Math.sin(sube) * dist, foco.z + Math.cos(giro + extra) * Math.cos(sube) * dist)
     camara.lookAt(foco.x, foco.y, foco.z)
     render.render(escena, camara)
     if (mueve && visible) despertar()
@@ -120,5 +122,7 @@ export function crearVisor(lienzo, { calmo, alTocar }) {
     const d = { ArrowLeft: 0.25, ArrowRight: -0.25 }[e.key]
     if (d) { giroMeta += d; e.preventDefault(); despertar() }
   })
-  return { poner }
+  /** Giro leve que acompaña al mouse, de -1 a 1. */
+  const mirar = (x) => { if (!calmo) { extraMeta = x * 0.3; despertar() } }
+  return { poner, mirar }
 }

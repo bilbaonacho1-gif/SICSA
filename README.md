@@ -17,12 +17,18 @@ npm run dev
 
 ## Páginas
 
-- `index.html`: una sola página con intro, Quiénes somos, Productos (muestra 3D), Personal y Contacto.
+- `index.html`: intro, Quiénes somos (amarillo), clientes (verde petróleo), Productos en 3D (color por producto), Personal (celeste) y Contacto (rojo).
 - `productos.html` (`/productos`): fotos reales y datos. `/productos#lockers` abre un producto directo.
+
+## Movimiento
+
+- `src/recorrido.js`: lo que avanza con el scroll (la foto que se abre por la A, el autoelevador) y lo que sigue al mouse.
+- `src/detalles.js`: piezas flotantes del fondo. Se agregan a cualquier bloque con `data-detalles="color color color"`.
+- Con "reducir movimiento" activado en el dispositivo, las piezas y las cajas quedan quietas.
 
 ## Productos
 
-- `src/productos.js`: textos, datos, opciones y el dibujo 3D de cada producto (cajas en metros).
+- `src/productos.js`: textos, datos, color de fondo (`tono`), opciones y el dibujo 3D de cada producto (cajas en metros).
 - `src/muestra.js` y `src/visor.js`: la muestra 3D. `src/catalogo.js`: la página de fotos (`src/fotos/`, tres por producto).
 
 ## Pendiente
