@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SICSA · Sistemas de Carga S.A.</title>
   <meta name="description" content="Racks, estanterías y entrepisos para depósitos. Fabricación y montaje, con 18 meses de garantía.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0f1115">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/src/style.css">
 </head>
@@ -33,9 +33,39 @@
         <h1>Racks, estanterías y entrepisos para tu depósito</h1>
         <p>Los fabricamos y los montamos nosotros, con 18 meses de garantía.</p>
         <a class="boton" href="mailto:info@sistemasdecargas.com.ar">Pedir presupuesto</a>
+        <a class="ver" href="#productos">Ver productos</a>
       </section>
     </div>
   </main>
+
+  <section class="productos" id="productos">
+    <h2>Elegí un producto y armalo</h2>
+    <div class="mesa">
+      <div class="lista" id="lista"></div>
+      <div class="banco">
+        <canvas id="visor" tabindex="0" role="img"></canvas>
+        <p class="ayuda" id="ayuda"></p>
+        <div class="controles" id="controles"></div>
+      </div>
+      <div class="ficha">
+        <h3 id="p-nombre"></h3>
+        <p id="p-texto"></p>
+        <ul id="p-datos"></ul>
+        <p class="cuenta" id="cuenta" aria-live="polite"></p>
+        <a class="boton" id="pedir" href="mailto:info@sistemasdecargas.com.ar">Pedir presupuesto</a>
+        <p class="nota">Modelo ilustrativo. Las medidas se definen según tu depósito.</p>
+      </div>
+    </div>
+    <div class="fotos" id="fotos"></div>
+  </section>
+
+  <footer>
+    <img src="/logo.svg" alt="" width="60" height="52">
+    <p><strong>Sistemas de Carga S.A.</strong></p>
+    <a href="tel:08102202030">0810-220-2030</a>
+    <a href="mailto:info@sistemasdecargas.com.ar">info@sistemasdecargas.com.ar</a>
+  </footer>
   <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/catalogo.js"></script>
 </body>
 </html>

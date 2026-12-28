@@ -3,7 +3,7 @@ import { crearEscena } from './escena.js'
 const $ = (id) => document.getElementById(id)
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
 const viaje = $('viaje'), marca = $('marca'), entrar = $('entrar'), barra = $('barra'), portada = $('portada'), falta = $('falta')
-const FIN_ARMADO = 2.9 // segundos: cuando el logo ya está armado y aparece el nombre
+const FIN_ARMADO = 3.1 // segundos: cuando el logo ya está armado y aparece el nombre
 
 // Si existe src/media/intro.mp4, se usa ese video; si no, se entra al depósito en 3D.
 const [archivoVideo] = Object.values(import.meta.glob('./media/intro.mp4', { query: '?url', import: 'default', eager: true }))
@@ -77,7 +77,7 @@ else {
     mostrar(falta, archivoVideo ? 0 : tramo(avance, .5, .62))
     mostrar(barra, tramo(avance, .85, .97))
     mostrar(portada, tramo(avance, .82, .98))
-    escena.dibujar(scrollY > 40 ? Math.max(t, 1e3) : t, avance)
+    if (scrollY < viaje.offsetHeight) escena.dibujar(scrollY > 40 ? Math.max(t, 1e3) : t, avance)
     requestAnimationFrame(cuadro)
   }
   // Se espera la tipografía para que el nombre no cambie de letra a mitad de la intro.
