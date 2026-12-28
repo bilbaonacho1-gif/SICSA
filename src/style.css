@@ -1,0 +1,49 @@
+@import "@fontsource-variable/open-sans/wght.css";
+
+:root { --rojo: #ed1c24; --carmin: #b62033; --tinta: #26282b; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 17px/1.5 "Open Sans Variable", "Open Sans", system-ui, sans-serif; }
+
+/* El alto de #viaje es el recorrido: el scroll mueve la cámara, la escena queda fija. */
+#viaje { height: 420vh; }
+.escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+
+.marca { position: absolute; left: 50%; pointer-events: none; transform: translateX(-50%); }
+.marca svg { display: block; width: 100%; overflow: visible; }
+.marca text { font-family: "Open Sans Variable", "Open Sans", sans-serif; fill: #2f3033; }
+.fuerte { font-size: 57px; font-weight: 800; }
+.fina { font-size: 43px; font-weight: 300; }
+.renglon { clip-path: inset(0 100% 0 0); }
+.armado .renglon { clip-path: inset(0 -2% 0 0); transition: clip-path .8s cubic-bezier(.2, .7, .1, 1); }
+.armado .renglon + .renglon { transition-delay: .18s; }
+
+button, .boton { font: inherit; cursor: pointer; }
+.entrar, .boton {
+  min-height: 52px; padding: 12px 32px; border: 0; border-radius: 4px; background: #d9161e; color: #fff;
+  font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;
+}
+.entrar:hover, .boton:hover { background: var(--carmin); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.entrar { position: absolute; left: 50%; bottom: max(5svh, 20px); transform: translateX(-50%); opacity: 0; visibility: hidden; }
+.armado .entrar { visibility: visible; }
+
+.barra { z-index: 1; position: absolute; inset: 0 0 auto; padding: 18px max(5vw, 16px); display: flex; justify-content: space-between; align-items: center; }
+.barra button { padding: 6px 10px; border: 0; line-height: 0; }
+.barra button, .barra a { background: #fff; border-radius: 4px; }
+.barra a { color: var(--tinta); font-weight: 700; text-decoration: none; padding: 10px 16px; }
+.barra a:hover { text-decoration: underline; }
+
+.portada { isolation: isolate; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px max(5vw, 20px) 40px; pointer-events: none; }
+.portada .boton { pointer-events: auto; }
+.portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse max(46vw, 330px) 44vh at 50% 52%, rgb(255 255 255 / .97) 45%, rgb(255 255 255 / 0)); }
+h1 { margin: 0; max-width: 15em; font-size: clamp(34px, 5vw, 62px); line-height: 1.06; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.portada p { margin: 18px 0 28px; font-size: clamp(17px, 1.5vw, 20px); max-width: 32em; text-wrap: balance; }
+.con-video .portada { color: #fff; }
+.con-video .portada::before { background: rgb(20 21 23 / .58); }
+.barra, .portada { opacity: 0; visibility: hidden; }
+
+/* Sin WebGL: el mismo contenido, con el logo quieto. */
+.sin3d #viaje { height: auto; }
+.sin3d #lienzo, .sin3d .marca, .sin3d .entrar { display: none; }
+.sin3d .barra, .sin3d .portada { opacity: 1 !important; visibility: visible !important; }
