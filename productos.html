@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Productos · SICSA</title>
+  <meta name="description" content="Fotos reales y datos de nuestros racks, estanterías, entrepisos, carros móviles y lockers.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="interior">
+  <header class="nav" id="nav">
+    <a class="nav-logo" id="repetir" href="/" aria-label="SICSA, inicio"><img src="/logo.svg" alt="" width="46" height="40"></a>
+    <button class="nav-menu" id="menu" type="button" aria-expanded="false" aria-controls="solapas">Menú</button>
+    <nav id="solapas">
+      <a href="/#nosotros">Quiénes somos</a>
+      <a href="/productos" aria-current="page">Productos</a>
+      <a href="/#personal">Personal</a>
+      <a href="/#contacto">Contacto</a>
+      <a class="nav-tel" href="tel:08102202030">0810-220-2030</a>
+    </nav>
+  </header>
+
+  <main class="productos catalogo">
+    <h1>Productos</h1>
+    <div class="mesa">
+      <div class="lista" id="lista"></div>
+      <div class="banco">
+        <img id="foto" alt="" width="750" height="500">
+        <div class="minis" id="minis"></div>
+      </div>
+      <div class="ficha">
+        <h2 id="p-nombre"></h2>
+        <p id="p-texto"></p>
+        <ul id="p-datos"></ul>
+        <a class="boton" id="pedir" href="/#contacto">Pedir presupuesto</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <img src="/logo.svg" alt="" width="60" height="52">
+    <p><strong>Sistemas de Carga S.A.</strong></p>
+    <a href="tel:08102202030">0810-220-2030</a>
+    <a href="mailto:info@sistemasdecargas.com.ar">info@sistemasdecargas.com.ar</a>
+    <a href="https://www.instagram.com/sicsaracks/">Instagram</a>
+    <a href="https://www.linkedin.com/company/sistemas-de-cargas/">LinkedIn</a>
+  </footer>
+  <script type="module" src="/src/nav.js"></script>
+  <script type="module" src="/src/catalogo.js"></script>
+</body>
+</html>

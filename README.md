@@ -15,7 +15,17 @@ npm run dev
   Se ve por la abertura de la "A" y al cruzarla llena la pantalla. Sin ese archivo se entra al depósito en 3D.
 - Con "reducir movimiento" activado no hay vuelo de cámara, y sin WebGL queda una versión simple.
 
+## Páginas
+
+- `index.html`: una sola página con intro, Quiénes somos, Productos (muestra 3D), Personal y Contacto.
+- `productos.html` (`/productos`): fotos reales y datos. `/productos#lockers` abre un producto directo.
+
 ## Productos
 
 - `src/productos.js`: textos, datos, opciones y el dibujo 3D de cada producto (cajas en metros).
-- Se ven primero las fotos (`src/fotos/`, tres por producto). "Armalo en 3D" descarga `src/visor.js`. La sección está en `src/catalogo.js`.
+- `src/muestra.js` y `src/visor.js`: la muestra 3D. `src/catalogo.js`: la página de fotos (`src/fotos/`, tres por producto).
+
+## Pendiente
+
+- Video de la intro y fotos del personal: los lugares están marcados con "Acá va…".
+- El formulario de contacto abre WhatsApp o el mail con el mensaje armado; no guarda datos.

@@ -10,6 +10,17 @@
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <header class="nav escondido" id="nav">
+    <a class="nav-logo" id="repetir" href="/" aria-label="SICSA, inicio"><img src="/logo.svg" alt="" width="46" height="40"></a>
+    <button class="nav-menu" id="menu" type="button" aria-expanded="false" aria-controls="solapas">Menú</button>
+    <nav id="solapas">
+      <a href="/#nosotros">Quiénes somos</a>
+      <a href="/productos">Productos</a>
+      <a href="/#personal">Personal</a>
+      <a href="/#contacto">Contacto</a>
+      <a class="nav-tel" href="tel:08102202030">0810-220-2030</a>
+    </nav>
+  </header>
   <main id="viaje">
     <div class="escena">
       <canvas id="lienzo" aria-hidden="true"></canvas>
@@ -25,43 +36,92 @@
       <!-- Provisorio: se va solo cuando existe src/media/intro.mp4 -->
       <p class="falta-video" id="falta"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Acá va el video</p>
 
-      <header class="barra" id="barra">
-        <button type="button" id="repetir" aria-label="Volver a ver la intro"><img src="/logo.svg" alt="" width="46" height="40"></button>
-        <a href="tel:08102202030">0810-220-2030</a>
-      </header>
       <section class="portada" id="portada">
         <h1>Racks, estanterías y entrepisos para tu depósito</h1>
         <p>Los fabricamos y los montamos nosotros, con 18 meses de garantía.</p>
-        <a class="boton" href="mailto:info@sistemasdecargas.com.ar">Pedir presupuesto</a>
+        <a class="boton" href="#contacto">Pedir presupuesto</a>
         <a class="ver" href="#productos">Ver productos</a>
       </section>
     </div>
   </main>
+
+  <section class="nosotros" id="nosotros">
+    <div class="dos">
+      <div>
+        <h2>Quiénes somos</h2>
+        <p class="grande">Hace más de 40 años que fabricamos sistemas para guardar y mover mercadería.</p>
+        <p>Trabajamos con una premisa: una respuesta exclusiva para las necesidades de cada depósito. Diseñamos, fabricamos e instalamos, en Argentina y también para exportación.</p>
+        <p>Todos nuestros productos tienen certificación de carga y 18 meses de garantía de fabricación y montaje.</p>
+      </div>
+      <img src="/img/deposito.webp" alt="Depósito con racks selectivos instalados por SICSA" width="1485" height="987" loading="lazy">
+    </div>
+    <h3 class="confian">Confían en nosotros</h3>
+    <ul class="clientes">
+      <li><img src="/clientes/ypf.webp" alt="YPF" loading="lazy"></li>
+      <li><img src="/clientes/toyota.webp" alt="Toyota" loading="lazy"></li>
+      <li><img src="/clientes/nestle.webp" alt="Nestlé" loading="lazy"></li>
+      <li><img src="/clientes/provincia.webp" alt="Banco Provincia" loading="lazy"></li>
+      <li><img src="/clientes/aa2000.webp" alt="Aeropuertos Argentina 2000" loading="lazy"></li>
+      <li><img src="/clientes/starbucks.webp" alt="Starbucks" loading="lazy"></li>
+    </ul>
+  </section>
 
   <section class="productos" id="productos">
     <h2>Productos</h2>
     <div class="mesa">
       <div class="lista" id="lista"></div>
       <div class="banco">
-        <div class="modo-foto">
-          <img id="foto" alt="" width="750" height="500">
-          <div class="minis" id="minis"></div>
-        </div>
-        <div class="modo-3d">
-          <canvas id="visor" tabindex="0" role="img"></canvas>
-          <p class="ayuda" id="ayuda"></p>
-          <div class="controles" id="controles"></div>
-        </div>
-        <button class="cambio" id="cambio" type="button"></button>
+        <canvas id="visor" tabindex="0" role="img"></canvas>
+        <img class="sin-visor-foto" id="reemplazo" alt="" hidden>
+        <p class="ayuda" id="ayuda"></p>
+        <div class="controles" id="controles"></div>
       </div>
       <div class="ficha">
         <h3 id="p-nombre"></h3>
         <p id="p-texto"></p>
-        <ul id="p-datos"></ul>
         <p class="cuenta" id="cuenta" aria-live="polite"></p>
-        <a class="boton" id="pedir" href="mailto:info@sistemasdecargas.com.ar">Pedir presupuesto</a>
+        <a class="boton" id="entrar-producto" href="/productos">Ver fotos reales</a>
         <p class="nota">Modelo ilustrativo. Las medidas se definen según tu depósito.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="personal" id="personal">
+    <h2>Personal</h2>
+    <p class="grande">Un equipo que te acompaña antes, durante y después de la instalación.</p>
+    <!-- Provisorio: reemplazar cada .falta-foto por la foto, y sumar nombre y puesto -->
+    <ul class="equipo">
+      <li><div class="falta-foto">Acá va la foto</div><h3>Asesoramiento</h3><p>Un asesor comercial te responde dentro de las 24 horas.</p></li>
+      <li><div class="falta-foto">Acá va la foto</div><h3>Fabricación</h3><p>Hacemos cada pieza en nuestra planta industrial.</p></li>
+      <li><div class="falta-foto">Acá va la foto</div><h3>Montaje</h3><p>Instala personal autorizado, con garantía por escrito.</p></li>
+      <li><div class="falta-foto">Acá va la foto</div><h3>Posventa</h3><p>Soporte técnico después de la instalación.</p></li>
+    </ul>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="dos">
+      <div>
+        <h2>Contacto</h2>
+        <p class="grande">Contanos qué necesitás guardar y te pasamos un presupuesto sin cargo.</p>
+        <dl>
+          <dt>Teléfono</dt><dd><a href="tel:08102202030">0810-220-2030</a></dd>
+          <dt>Mail</dt><dd><a href="mailto:info@sistemasdecargas.com.ar">info@sistemasdecargas.com.ar</a></dd>
+          <dt>Planta industrial</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Colectora+Este+Ramal+Pilar+4611+Grand+Bourg+Buenos+Aires">Colectora Este ramal Pilar 4611, Grand Bourg, Buenos Aires</a></dd>
+        </dl>
+      </div>
+      <form id="consulta">
+        <label for="c-nombre">Nombre y empresa</label>
+        <input id="c-nombre" name="nombre" autocomplete="name" required>
+        <label for="c-producto">Producto</label>
+        <select id="c-producto" name="producto"></select>
+        <label for="c-mensaje">Qué necesitás</label>
+        <textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Medidas del depósito, tipo de mercadería, peso por pallet" required></textarea>
+        <div class="envios">
+          <button class="boton" type="submit" value="whatsapp">Enviar por WhatsApp</button>
+          <button class="boton claro" type="submit" value="mail">Enviar por mail</button>
+        </div>
+        <p class="nota">Se abre WhatsApp o tu mail con el mensaje ya escrito.</p>
+      </form>
     </div>
   </section>
 
@@ -70,8 +130,12 @@
     <p><strong>Sistemas de Carga S.A.</strong></p>
     <a href="tel:08102202030">0810-220-2030</a>
     <a href="mailto:info@sistemasdecargas.com.ar">info@sistemasdecargas.com.ar</a>
+    <a href="https://www.instagram.com/sicsaracks/">Instagram</a>
+    <a href="https://www.linkedin.com/company/sistemas-de-cargas/">LinkedIn</a>
   </footer>
+  <script type="module" src="/src/nav.js"></script>
   <script type="module" src="/src/main.js"></script>
-  <script type="module" src="/src/catalogo.js"></script>
+  <script type="module" src="/src/muestra.js"></script>
+  <script type="module" src="/src/contacto.js"></script>
 </body>
 </html>
